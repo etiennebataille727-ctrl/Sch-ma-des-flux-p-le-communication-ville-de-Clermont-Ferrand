@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schéma des Flux - Direction de la Communication</title>
+    <!-- Tailwind CSS pour le style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Styles spécifiques pour l'impression */
+        @media print {
+            body { background-color: white !important; }
+            .print-hidden { display: none !important; }
+            .print-bg-white { background-color: white !important; color: black !important; border: none !important; box-shadow: none !important; }
+            .print-text-black { color: black !important; }
+            .print-border-b { border-bottom: 1px solid #e2e8f0 !important; }
+            .tab-content { display: block !important; page-break-after: always; }
+            /* On force l'affichage des couleurs de fond à l'impression */
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 font-sans print-bg-white">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white shadow-lg print-bg-white print-border-b">
+        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-bold mb-2 print-text-black">Direction de la Communication</h1>
+                <h2 class="text-xl text-blue-200 print-text-black">Ville de Clermont-Ferrand • Schéma des Flux</h2>
+            </div>
+            
+            <button onclick="showPrintGuide()" class="print-hidden flex items-center px-4 py-2 bg-blue-800 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors border border-blue-700 shadow-sm">
+                <i data-lucide="printer" class="w-5 h-5 mr-2"></i>
+                Exporter (PDF)
+            </button>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="max-w-6xl mx-auto px-4 print-hidden">
+            <div class="flex space-x-1 overflow-x-auto">
+                <button onclick="switchTab('organigramme')" data-tab="organigramme" class="tab-btn flex items-center px-6 py-4 font-medium text-sm transition-colors duration-200 rounded-t-lg whitespace-nowrap bg-slate-50 text-blue-900">
+                    <i data-lucide="users" class="w-5 h-5 mr-2"></i> Organigramme
+                </button>
+                <button onclick="switchTab('flux')" data-tab="flux" class="tab-btn flex items-center px-6 py-4 font-medium text-sm transition-colors duration-200 rounded-t-lg whitespace-nowrap bg-blue-800/50 text-blue-100 hover:bg-blue-800">
+                    <i data-lucide="git-merge" class="w-5 h-5 mr-2"></i> Flux de travail
+                </button>
+                <button onclick="switchTab('poles')" data-tab="poles" class="tab-btn flex items-center px-6 py-4 font-medium text-sm transition-colors duration-200 rounded-t-lg whitespace-nowrap bg-blue-800/50 text-blue-100 hover:bg-blue-800">
+                    <i data-lucide="layout" class="w-5 h-5 mr-2"></i> Détail des Pôles
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- VUE : ORGANIGRAMME -->
+        <div id="organigramme" class="tab-content space-y-8 animate-[fadeIn_0.5s_ease-in-out]">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl font-bold text-slate-800 mb-6">La Direction</h3>
+                <div class="inline-block bg-white border-t-4 border-blue-600 rounded-lg shadow-md p-6 min-w-[300px]">
+                    <h4 class="font-bold text-lg">Christel Valeille</h4>
+                    <p class="text-blue-600 font-medium text-sm mb-3">Directrice de la communication</p>
+                    <div class="space-y-2 mt-4 pt-4 border-t border-slate-100 text-sm">
+                        <p><strong>Sylvia Aubert</strong> • Directrice adjointe</p>
+                        <p><strong>Anne-Sophie Benard</strong> • Assistante</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Pôle Éditorial -->
+                <div class="bg-white rounded-lg shadow-md border-t-4 border-emerald-500 overflow-hidden">
+                    <div class="bg-emerald-50 p-4 border-b border-emerald-100 flex items-center">
+                        <i data-lucide="pen-tool" class="w-6 h-6 text-emerald-600 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-lg text-emerald-900">Pôle Éditorial</h4>
+                            <p class="text-sm text-emerald-700">Responsable : Thomas Remy</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex flex-col"><span class="font-medium">Typhanie Montmaneix</span><span class="text-slate-500">Attachée de presse</span></li>
+                            <li class="flex flex-col"><span class="font-medium">Frédéric Sauvadet</span><span class="text-slate-500">Journaliste</span></li>
+                            <li class="flex flex-col"><span class="font-medium">Nicolas Ruiz</span><span class="text-slate-500">Coordinateur des publications</span></li>
+                            <li class="flex flex-col"><span class="font-medium">Christine Mezzarobba</span><span class="text-slate-500">Webmaster</span></li>
+                            <li class="flex flex-col"><span class="font-medium">Célia Couleaud, Alexandre Barbalat</span><span class="text-slate-500">Community managers</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pôle Opérations -->
+                <div class="bg-white rounded-lg shadow-md border-t-4 border-purple-500 overflow-hidden">
+                    <div class="bg-purple-50 p-4 border-b border-purple-100 flex items-center">
+                        <i data-lucide="settings" class="w-6 h-6 text-purple-600 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-lg text-purple-900">Pôle Opérations</h4>
+                            <p class="text-sm text-purple-700">Responsable : Catherine Rio</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex flex-col"><span class="font-medium">Pauline Morel, Manon Bouyeron, Dominique Goubault, Olivier Dessard</span><span class="text-slate-500">Chargés de communication</span></li>
+                            <li class="flex flex-col"><span class="font-medium">Romain Ferreira, Michel Morata</span><span class="text-slate-500">Graphistes</span></li>
+                            <li class="flex flex-col"><span class="font-medium">Christophe Chevalier</span><span class="text-slate-500">Diffuseur</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pôle Image -->
+                <div class="bg-white rounded-lg shadow-md border-t-4 border-orange-500 overflow-hidden">
+                    <div class="bg-orange-50 p-4 border-b border-orange-100 flex items-center">
+                        <i data-lucide="image" class="w-6 h-6 text-orange-600 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-lg text-orange-900">Pôle Image</h4>
+                            <p class="text-sm text-orange-700">Resp. : Anne-Lise Plancoulaine</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center"><div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div><span>Photographes</span></li>
+                            <li class="flex items-center"><div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div><span>Vidéastes</span></li>
+                            <li class="flex items-center"><div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div><span>Journaliste vidéo</span></li>
+                            <li class="flex items-center"><div class="w-2 h-2 bg-orange-400 rounded-full mr-2"></div><span>Motion designer</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VUE : FLUX DE TRAVAIL -->
+        <div id="flux" class="tab-content hidden space-y-12 animate-[fadeIn_0.5s_ease-in-out]">
+            <!-- Flux Global -->
+            <section class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                <h3 class="text-2xl font-bold mb-8 text-center">Le Flux Logique Commun</h3>
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 relative">
+                    
+                    <div class="flex flex-col items-center flex-1 w-full md:w-auto group">
+                        <div class="w-20 h-20 rounded-2xl flex items-center justify-center mb-3 shadow-sm bg-blue-100 text-blue-600 transition-transform group-hover:scale-105 group-hover:shadow-md">
+                            <i data-lucide="message-square" class="w-10 h-10"></i>
+                        </div>
+                        <span class="font-bold text-sm text-center text-slate-700">1. Demande</span>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-slate-300 px-2"><i data-lucide="arrow-right" class="w-8 h-8"></i></div>
+
+                    <div class="flex flex-col items-center flex-1 w-full md:w-auto group">
+                        <div class="w-20 h-20 rounded-2xl flex items-center justify-center mb-3 shadow-sm bg-indigo-100 text-indigo-600 transition-transform group-hover:scale-105 group-hover:shadow-md">
+                            <i data-lucide="settings" class="w-10 h-10"></i>
+                        </div>
+                        <span class="font-bold text-sm text-center text-slate-700">2. Production</span>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-slate-300 px-2"><i data-lucide="arrow-right" class="w-8 h-8"></i></div>
+
+                    <div class="flex flex-col items-center flex-1 w-full md:w-auto relative group">
+                        <div class="w-20 h-20 rounded-2xl flex items-center justify-center mb-3 shadow-sm bg-red-100 text-red-600 transition-transform group-hover:scale-105 group-hover:shadow-md">
+                            <i data-lucide="check-circle" class="w-10 h-10"></i>
+                            <span class="absolute -top-2 -right-2 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center">
+                                <i data-lucide="alert-triangle" class="w-3 h-3"></i>
+                            </span>
+                        </div>
+                        <span class="font-bold text-sm text-center text-slate-700">3. Validation</span>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-slate-300 px-2"><i data-lucide="arrow-right" class="w-8 h-8"></i></div>
+
+                    <div class="flex flex-col items-center flex-1 w-full md:w-auto group">
+                        <div class="w-20 h-20 rounded-2xl flex items-center justify-center mb-3 shadow-sm bg-emerald-100 text-emerald-600 transition-transform group-hover:scale-105 group-hover:shadow-md">
+                            <i data-lucide="share-2" class="w-10 h-10"></i>
+                        </div>
+                        <span class="font-bold text-sm text-center text-slate-700">4. Diffusion</span>
+                    </div>
+
+                    <div class="hidden md:flex flex-col items-center justify-center text-slate-300 px-2"><i data-lucide="arrow-right" class="w-8 h-8"></i></div>
+
+                    <div class="flex flex-col items-center flex-1 w-full md:w-auto group">
+                        <div class="w-20 h-20 rounded-2xl flex items-center justify-center mb-3 shadow-sm bg-amber-100 text-amber-600 transition-transform group-hover:scale-105 group-hover:shadow-md">
+                            <i data-lucide="bar-chart" class="w-10 h-10"></i>
+                        </div>
+                        <span class="font-bold text-sm text-center text-slate-700">5. Suivi</span>
+                    </div>
+                    
+                </div>
+                <div class="mt-8 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded text-center font-medium flex items-center justify-center">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 mr-2"></i>
+                    La validation est systématique avant publication (Direction ou responsable hiérarchique).
+                </div>
+            </section>
+
+            <!-- Flux Transversal -->
+            <section class="bg-slate-800 text-white p-8 rounded-xl shadow-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-16 opacity-5 pointer-events-none">
+                    <i data-lucide="git-merge" class="w-64 h-64"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Exemple de Flux Transversal</h3>
+                <p class="text-slate-400 mb-8">Comment les 3 pôles collaborent sur un projet type.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Opérations</div>
+                        <div class="font-bold text-lg mb-2">Chargé de com</div>
+                        <div class="text-slate-300 text-sm">Déclenche le projet & définit les besoins</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Éditorial</div>
+                        <div class="font-bold text-lg mb-2">Journaliste</div>
+                        <div class="text-slate-300 text-sm">Rédige le contenu</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Image</div>
+                        <div class="font-bold text-lg mb-2">Pôle Image</div>
+                        <div class="text-slate-300 text-sm">Produit les visuels & photos</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Opérations</div>
+                        <div class="font-bold text-lg mb-2">Graphistes</div>
+                        <div class="text-slate-300 text-sm">Adaptent les formats</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-red-500/20 border-red-500/50 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Direction</div>
+                        <div class="font-bold text-lg mb-2">Direction</div>
+                        <div class="text-slate-300 text-sm">Valide le contenu global</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Éditorial</div>
+                        <div class="font-bold text-lg mb-2">Webmaster</div>
+                        <div class="text-slate-300 text-sm">Publie sur le site web</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Éditorial</div>
+                        <div class="font-bold text-lg mb-2">Community Mgrs</div>
+                        <div class="text-slate-300 text-sm">Diffusent sur les réseaux</div>
+                    </div>
+                    <div class="p-4 rounded-lg border bg-slate-700 border-slate-600 flex flex-col">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Transversal</div>
+                        <div class="font-bold text-lg mb-2">Équipes</div>
+                        <div class="text-slate-300 text-sm">Suivi des performances</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VUE : DÉTAILS DES PÔLES -->
+        <div id="poles" class="tab-content hidden space-y-8 animate-[fadeIn_0.5s_ease-in-out]">
+            <!-- Editorial -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                <div class="bg-emerald-50 md:w-1/3 p-6 border-r border-slate-100 flex flex-col justify-center">
+                    <i data-lucide="pen-tool" class="w-12 h-12 text-emerald-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-emerald-900 mb-2">Pôle Éditorial</h3>
+                    <p class="text-emerald-700 text-sm">Centralise, rédige et structure l'information pour tous les supports de la Ville.</p>
+                </div>
+                <div class="p-6 md:w-2/3 grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-slate-800 flex items-center mb-3"><i data-lucide="file-text" class="w-4 h-4 mr-2 text-emerald-600"></i> Production</h4>
+                        <ul class="text-sm space-y-2 text-slate-600 list-disc list-inside">
+                            <li><strong>Journaliste :</strong> Articles (site, mag)</li>
+                            <li><strong>Attachée presse :</strong> Communiqués</li>
+                            <li><strong>CMs :</strong> Posts réseaux sociaux</li>
+                            <li><strong>Webmaster :</strong> Contenus web</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 flex items-center mb-3"><i data-lucide="share-2" class="w-4 h-4 mr-2 text-emerald-600"></i> Diffusion & Suivi</h4>
+                        <ul class="text-sm space-y-2 text-slate-600 list-disc list-inside">
+                            <li>Site web officiel (base de l'info)</li>
+                            <li>Réseaux: Insta, FB, LinkedIn, YT</li>
+                            <li>Analyse de l'engagement (CM)</li>
+                            <li>Performances web (Webmaster)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Opérations -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                <div class="bg-purple-50 md:w-1/3 p-6 border-r border-slate-100 flex flex-col justify-center">
+                    <i data-lucide="settings" class="w-12 h-12 text-purple-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-purple-900 mb-2">Pôle Opérations</h3>
+                    <p class="text-purple-700 text-sm">Orchestre les projets événementiels, les campagnes thématiques et la charte graphique.</p>
+                </div>
+                <div class="p-6 md:w-2/3 grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-slate-800 flex items-center mb-3"><i data-lucide="layout" class="w-4 h-4 mr-2 text-purple-600"></i> Coordination</h4>
+                        <ul class="text-sm space-y-2 text-slate-600 list-disc list-inside">
+                            <li>Déclenchement des gros projets</li>
+                            <li>Définition des objectifs & messages</li>
+                            <li>Coordination avec l'Éditorial & l'Image</li>
+                            <li>Planning de diffusion</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 flex items-center mb-3"><i data-lucide="image" class="w-4 h-4 mr-2 text-purple-600"></i> Graphisme & Diffusion</h4>
+                        <ul class="text-sm space-y-2 text-slate-600 list-disc list-inside">
+                            <li>Création de supports visuels</li>
+                            <li>Adaptation des formats (réseaux, etc.)</li>
+                            <li>Harmonisation de l'identité visuelle</li>
+                            <li>Coordination de la diffusion terrain</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row">
+                <div class="bg-orange-50 md:w-1/3 p-6 border-r border-slate-100 flex flex-col justify-center">
+                    <i data-lucide="video" class="w-12 h-12 text-orange-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-orange-900 mb-2">Pôle Image</h3>
+                    <p class="text-orange-700 text-sm">Fonctionne en soutien transversal pour fournir tous les contenus visuels (fixes et animés).</p>
+                </div>
+                <div class="p-6 md:w-2/3">
+                   <h4 class="font-bold text-slate-800 flex items-center mb-3"><i data-lucide="image" class="w-4 h-4 mr-2 text-orange-600"></i> Production visuelle transversale</h4>
+                   <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-lg">
+                        <strong class="block text-sm mb-2">Ce qu'ils produisent :</strong>
+                        <ul class="text-sm space-y-1 text-slate-600">
+                            <li>• Reportages photos</li>
+                            <li>• Vidéos institutionnelles</li>
+                            <li>• Formats motion design</li>
+                            <li>• Contenus d'ambiance</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg">
+                        <strong class="block text-sm mb-2">À qui ils le transmettent :</strong>
+                        <ul class="text-sm space-y-1 text-slate-600">
+                            <li>• Webmaster (enrichir le site)</li>
+                            <li>• CMs (publication réseaux)</li>
+                            <li>• Chargés de com (campagnes)</li>
+                        </ul>
+                    </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Impression -->
+    <div id="printModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 print-hidden backdrop-blur-sm">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold flex items-center text-slate-800">
+                    <i data-lucide="printer" class="w-6 h-6 mr-2 text-blue-600"></i>
+                    Export PDF
+                </h3>
+                <button onclick="closePrintGuide()" class="text-slate-400 hover:text-slate-600 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="text-slate-600 space-y-4">
+                <p>Dans certains navigateurs, l'ouverture automatique du menu d'impression est bloquée.</p>
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 text-blue-800 text-sm">
+                    <p class="font-bold mb-3">Pour exporter au format PDF :</p>
+                    <ol class="list-decimal list-inside space-y-3 ml-1">
+                        <li>Utilisez le raccourci clavier : <kbd class="bg-white px-2 py-1 rounded border shadow-sm font-mono text-xs font-bold text-slate-700">Ctrl + P</kbd> (ou <kbd class="bg-white px-2 py-1 rounded border shadow-sm font-mono text-xs font-bold text-slate-700">Cmd + P</kbd> sur Mac).</li>
+                        <li>Dans "Destination", choisissez <strong>Enregistrer au format PDF</strong>.</li>
+                        <li>Cochez <strong>Graphiques d'arrière-plan</strong> (pour garder les couleurs).</li>
+                    </ol>
+                </div>
+            </div>
+            <button onclick="closePrintGuide()" class="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                J'ai compris
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts pour l'interactivité -->
+    <script>
+        // Initialiser les icônes Lucide
+        lucide.createIcons();
+
+        // Fonction pour changer d'onglet
+        function switchTab(tabId) {
+            // Cacher tous les contenus
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Afficher le contenu ciblé
+            document.getElementById(tabId).classList.remove('hidden');
+
+            // Mettre à jour les styles des boutons d'onglets
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.classList.remove('bg-blue-800/50', 'text-blue-100');
+                    btn.classList.add('bg-slate-50', 'text-blue-900');
+                } else {
+                    btn.classList.remove('bg-slate-50', 'text-blue-900');
+                    btn.classList.add('bg-blue-800/50', 'text-blue-100');
+                }
+            });
+        }
+
+        // Fonctions pour la modale d'impression
+        function showPrintGuide() {
+            try { window.print(); } catch(e) {}
+            document.getElementById('printModal').classList.remove('hidden');
+            document.getElementById('printModal').classList.add('flex');
+        }
+
+        function closePrintGuide() {
+            document.getElementById('printModal').classList.add('hidden');
+            document.getElementById('printModal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
